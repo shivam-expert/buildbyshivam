@@ -1,0 +1,94 @@
+/* Pendulum Hero — every rule is scoped under .pendulum so nothing leaks into other routes.
+   Archivo (with the wdth axis) comes from the root layout as --font-archivo. */
+
+.pendulum {
+  --pf: var(--font-archivo), Archivo, system-ui, sans-serif;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #111;
+  font: 14px/1.4 var(--pf);
+  -webkit-font-smoothing: antialiased;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color-scheme: light;
+}
+.pendulum *, .pendulum *::before, .pendulum *::after { box-sizing: border-box; min-width: 0; }
+
+.pendulum .layer { position: absolute; inset: 0; background: var(--bg); color: var(--ink); transition: background-color .45s ease, color .45s ease; }
+.pendulum .layer.top { will-change: clip-path; }
+.pendulum .grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.pendulum .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.14)); }
+
+.pendulum .p-header { position: absolute; left: 0; right: 0; top: 0; height: 92px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(18px,3vw,40px); }
+.pendulum .brand { display: flex; align-items: center; gap: 8px; font-size: 19px; letter-spacing: -.01em; white-space: nowrap; }
+.pendulum .brand i { width: 13px; height: 13px; border-radius: 3.5px; border: 2.5px solid currentColor; display: inline-block; }
+.pendulum .brand b { font-weight: 800; }
+.pendulum .brand span { font-weight: 400; opacity: .85; }
+.pendulum .cta { font: 600 13.5px var(--pf); padding: 10px 17px; border-radius: 999px; border: 0; background: var(--cbg); color: var(--cink); cursor: pointer; white-space: nowrap; transition: background-color .45s, color .45s, transform .2s; }
+.pendulum .cta:hover { transform: translateY(-1px); }
+
+.pendulum .hero { position: absolute; inset: 0; display: grid; place-items: center; padding: 110px 4vw 150px; text-align: center; }
+.pendulum h1 {
+  margin: 0; font-weight: 900; font-stretch: var(--wd,100%); font-variation-settings: "wdth" var(--wdn,100);
+  text-transform: uppercase; line-height: .88; letter-spacing: -.02em;
+  font-size: clamp(56px,8.8vw,176px); max-width: min(10ch,92vw); text-wrap: balance;
+}
+.pendulum .foot { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 0 clamp(18px,3vw,40px); font-size: 13px; opacity: .72; }
+.pendulum .foot .hint { font-weight: 600; }
+
+.pendulum .p-nav {
+  position: absolute; top: 22px; left: 50%; transform: translateX(-50%); z-index: 5; max-width: calc(100vw - 32px);
+  display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(24,20,20,.92);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06); overflow-x: auto; scrollbar-width: none;
+}
+.pendulum .p-nav::-webkit-scrollbar { display: none; }
+.pendulum .p-nav .lbl { color: #9a938f; font-size: 12.5px; padding: 0 10px 0 12px; white-space: nowrap; }
+.pendulum .p-nav button {
+  flex: none; display: flex; align-items: center; gap: 7px; font: 500 12.5px var(--pf); color: #e9e4e0; background: transparent; border: 0;
+  padding: 8px 13px; border-radius: 999px; cursor: pointer; transition: background-color .25s, color .25s;
+}
+.pendulum .p-nav button:hover { background: rgba(255,255,255,.08); }
+.pendulum .p-nav button[aria-pressed="true"] { background: #efebe7; color: #1a1616; font-weight: 700; }
+.pendulum .p-nav button i { width: 8px; height: 8px; border-radius: 50%; background: var(--d); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+.pendulum .p-nav button:focus-visible, .pendulum .cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Sits above the site-wide Menu button, which owns bottom-centre. */
+.pendulum .credit {
+  position: absolute; left: 50%; bottom: 80px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px 8px 9px; border-radius: 999px; background: rgba(24,20,20,.92); color: #efebe7; text-decoration: none;
+  font: 500 12.5px var(--pf); white-space: nowrap; box-shadow: 0 10px 30px -10px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06); transition: transform .2s;
+}
+.pendulum .credit:hover { transform: translateX(-50%) translateY(-2px); }
+.pendulum .credit:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.pendulum .credit i { width: 20px; height: 20px; border-radius: 6px; background: #efebe7; color: #181414; display: grid; place-items: center; font: 900 11px var(--pf); font-style: normal; }
+.pendulum .credit b { font-weight: 800; }
+
+.pendulum svg.rope { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.pendulum .tag { position: absolute; left: 0; top: 0; z-index: 4; --s: clamp(66px,7vw,100px); width: var(--s); height: var(--s); cursor: grab; touch-action: none; transform-origin: 50% 0; }
+.pendulum .tag.drag { cursor: grabbing; }
+.pendulum .tag:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 26%; }
+.pendulum .tag .ring { position: absolute; left: 50%; top: -9px; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; border: 3px solid #141018; background: transparent; }
+.pendulum .tag .body {
+  position: absolute; inset: 4px 0 0; border-radius: 26%;
+  background: linear-gradient(155deg,#2c2733 0%,#17141c 55%,#0d0b10 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.16), inset 0 -6px 12px rgba(0,0,0,.5), 0 18px 26px -8px rgba(0,0,0,.55), 0 4px 8px rgba(0,0,0,.3);
+  display: grid; place-items: center;
+}
+.pendulum .tag .mark { font: 900 calc(var(--s)*.36)/1 var(--pf); font-stretch: 110%; color: var(--m); transition: color .45s; }
+.pendulum .tag .mark svg { width: calc(var(--s)*.46); height: calc(var(--s)*.46); display: block; }
+
+@media (max-width: 760px) {
+  .pendulum .p-header { height: 70px; }
+  .pendulum .p-nav { top: 76px; }
+  .pendulum .brand { font-size: 17px; }
+  .pendulum .cta { padding: 9px 14px; font-size: 13px; }
+  .pendulum .hero { padding: 140px 6vw 170px; }
+  .pendulum h1 { font-size: clamp(46px,15vw,96px); }
+  .pendulum .foot .sub { display: none; }
+  .pendulum .foot { justify-content: center; bottom: 128px; }
+}
