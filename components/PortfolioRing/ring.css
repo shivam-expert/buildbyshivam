@@ -1,0 +1,152 @@
+/* Portfolio Ring 3D — every rule is scoped under .pring so nothing leaks into other routes.
+   Fonts come from app/portfolio-ring/page.js as --font-pring-sans and --font-pring-serif. */
+
+.pring {
+  --sans: var(--font-pring-sans), "Inter Tight", system-ui, sans-serif;
+  --serif: var(--font-pring-serif), "Instrument Serif", Georgia, serif;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #28282a;
+  font-family: var(--sans);
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: grab;
+  -webkit-font-smoothing: antialiased;
+}
+.pring:active { cursor: grabbing; }
+.pring *, .pring *::before, .pring *::after { box-sizing: border-box; }
+.pring a { color: #fff; }
+.pring a:hover { color: #ffb38a; }
+
+@keyframes pringCardIn { from { opacity: 0; scale: .35; } to { opacity: 1; scale: 1; } }
+@keyframes pringGlowIn { from { opacity: 0; } to { opacity: 1; } }
+
+.pring .glow-wrap { position: absolute; inset: 0; animation: pringGlowIn 1.6s ease 1.1s both; }
+.pring .glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, #2c2422 0, #2c2422 20%, #6a3a2d 31%, #8d4c37 38%, #5a3329 48%, #6e3d2f 60%, #4b2d27 76%, #3a2624 100%);
+}
+.pring .orange {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse 55% 60% at 50% 42%, #ffa25c 0%, #f2732f 28%, #d9561f 55%, #8e3413 85%, #4a1a0a 100%);
+}
+
+.pring .stage { position: absolute; inset: 0; perspective: 340px; perspective-origin: 50% 50%; }
+.pring .world, .pring .row, .pring .fig { will-change: transform; }
+.pring .glow, .pring .orange, .pring .side { will-change: opacity; }
+
+/* Darkens the left and right sides so the eye stays on the centre. */
+.pring .vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.28) 18%, rgba(0,0,0,0) 36%, rgba(0,0,0,0) 64%, rgba(0,0,0,.28) 82%, rgba(0,0,0,.62) 100%),
+    radial-gradient(ellipse 70% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%);
+}
+.pring .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.pring .world {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(340px) rotateX(-90deg) translate3d(0, 1150px, 0);
+}
+.pring .floor {
+  position: absolute; left: -1100px; top: -1100px; width: 2200px; height: 2200px; border-radius: 50%;
+  background: url(/portfolio-ring/floor.webp) center / cover;
+  transform: translateY(380px) rotateX(90deg);
+}
+/* Black overlay that fades out as the scene "lights up" — cheaper to animate than filter: brightness(). */
+.pring .dim { position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: .82; pointer-events: none; }
+.pring .rock {
+  position: absolute; border-radius: 50%;
+  background-image: url(/portfolio-ring/rock.webp);
+  background-size: 520px 520px;
+  background-position: center;
+  background-blend-mode: multiply;
+}
+.pring .row { position: absolute; transform-style: preserve-3d; }
+
+.pring .card {
+  position: absolute; left: -170px; top: -106px; width: 340px; height: 212px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px;
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  text-align: left; font: inherit; cursor: pointer;
+  backface-visibility: hidden;
+  animation: pringCardIn 1.3s cubic-bezier(.2, .8, .2, 1) both;
+}
+.pring .card:hover { filter: brightness(1.12); }
+.pring .card:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.pring .card-vis { position: absolute; }
+.pring .card-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 9px; font-weight: 600; }
+.pring .card-nav { display: flex; gap: 8px; opacity: .6; font-weight: 500; }
+.pring .card-pill { padding: 3px 9px; border-radius: 99px; }
+.pring .card-body { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.pring .card-h { font-size: 27px; line-height: .98; font-weight: 700; letter-spacing: -.035em; max-width: 72%; white-space: pre-line; }
+.pring .card-h.serif { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 32px; letter-spacing: -.01em; }
+.pring .card-tag { font-size: 8px; opacity: .7; max-width: 50%; }
+
+.pring .top-view { position: absolute; left: -24px; top: -13px; width: 48px; height: 26px; }
+.pring .top-view .hat { position: absolute; inset: 0; border-radius: 50%; background: #6c6e72; box-shadow: 0 8px 14px rgba(60, 20, 5, .55); }
+.pring .top-view .head { position: absolute; left: 14px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #1e1814; }
+
+.pring .fig { position: absolute; transform-style: preserve-3d; }
+.pring .stand { position: absolute; left: -60px; top: -118px; width: 120px; height: 118px; }
+.pring .flip { position: absolute; inset: 0; }
+.pring .fv {
+  position: absolute; left: 50%; bottom: 0; height: 118px; width: auto;
+  translate: -50% 0;
+  filter: sepia(.22) saturate(1.12) brightness(.97) drop-shadow(0 4px 6px rgba(60, 20, 5, .5));
+}
+
+.pring .side { position: absolute; top: 50%; translate: 0 -50%; margin: 0; font-size: 12px; line-height: 1.45; color: #e9dcd6; }
+.pring .side.l { left: 32px; width: 200px; }
+.pring .side.r { right: 32px; width: 210px; }
+
+.pring .tip {
+  position: absolute; left: calc(50% + 40px); top: 56%; width: 190px;
+  padding: 10px 12px; border-radius: 10px;
+  background: rgba(20, 12, 9, .82); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, .12);
+  display: flex; flex-direction: column; gap: 4px; pointer-events: none;
+}
+.pring .tip-num { font-size: 10px; color: #ffb38a; font-weight: 600; letter-spacing: .04em; }
+.pring .tip-t { font-size: 15px; font-weight: 600; }
+.pring .tip-tag { font-size: 11px; color: #d8cbc4; }
+
+.pring .topnav { position: absolute; top: 18px; right: 20px; display: flex; gap: 8px; align-items: center; }
+.pring .pill-link {
+  display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px;
+  border: 1.5px solid rgba(255, 255, 255, .85); border-radius: 99px;
+  font-size: 13px; font-weight: 500; text-decoration: none;
+}
+.pring .pill-link.cta { border: 0; background: #ff6a2b; font-weight: 600; padding: 0 16px; }
+.pring .pill-link.cta:hover { color: #fff; background: #ff7d45; }
+
+.pring .hint {
+  position: absolute; left: 20px; bottom: 14px; min-height: 44px; padding: 0 4px;
+  background: none; border: 0; color: rgba(255, 255, 255, .78);
+  font: inherit; font-size: 12px; cursor: pointer;
+}
+.pring .all {
+  position: absolute; right: 20px; bottom: 20px; height: 34px; padding: 0 14px;
+  display: flex; align-items: center; gap: 6px;
+  border-radius: 99px; border: 0;
+  background: rgba(255, 255, 255, .14); backdrop-filter: blur(6px);
+  color: #fff; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
+}
+.pring .hint:focus-visible, .pring .all:focus-visible, .pring .pill-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .pring .stage { scale: .62; }
+  .pring .side { display: none; }
+  /* keep the corner controls clear of the centred site menu button */
+  .pring .hint { bottom: 76px; }
+  .pring .all { bottom: 82px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pring .card, .pring .glow-wrap { animation-duration: .01s; animation-delay: 0s; }
+}

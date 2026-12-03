@@ -17,6 +17,7 @@ const PAGES = [
   { href: "/keithston", label: "Keithston", note: "Animated bakery landing page" },
   { href: "/pendulum", label: "Pendulum", note: "Swing the tag to wipe the message" },
   { href: "/halves", label: "Halves", note: "3D can scroll film for a sparkling drink" },
+  { href: "/portfolio-ring", label: "Portfolio Ring", note: "Scroll into a 3D ring of work" },
 ];
 
 export default function SiteMenu() {
