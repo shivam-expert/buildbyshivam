@@ -1,0 +1,91 @@
+/* Live 3D — a cinematic box office: the arena is the ticket map.
+   Every rule is scoped under .live3d so nothing leaks into other routes.
+   Fonts come from app/live/page.js: --font-l3d-disp (Big Shoulders), --font-l3d-sans (Manrope).
+   Bottom UI sits 64px higher than in the prototype so it clears the site's Menu button. */
+
+.live3d {
+  --bg: #050308;
+  --ink: #fff;
+  --mute: #d6c4dc;
+  --seat: #ffd23f;
+  --glass: rgba(16, 8, 22, 0.78);
+  --line: rgba(255, 255, 255, 0.14);
+  --disp: var(--font-l3d-disp), "Big Shoulders", sans-serif;
+  --sans: var(--font-l3d-sans), Manrope, system-ui, sans-serif;
+  --lift: 64px;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.45 var(--sans);
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.live3d *, .live3d *::before, .live3d *::after { box-sizing: border-box; min-width: 0; }
+.live3d button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+.live3d button:focus-visible { outline: 2px solid var(--seat); outline-offset: 2px; }
+
+.live3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.live3d .corner { position: absolute; top: calc(env(safe-area-inset-top) + 10px); font: 800 12px/1 var(--sans); letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.85); pointer-events: none; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+.live3d .cl { left: 14px; }
+.live3d .cr { right: 14px; text-align: right; }
+.live3d .cr span { color: #ff7ac0; }
+
+.live3d .top { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 30px); padding: 0 14px; display: flex; gap: 8px; align-items: center; }
+.live3d .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.live3d .chips::-webkit-scrollbar { display: none; }
+.live3d .chip { flex: none; display: flex; align-items: center; gap: 6px; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 0 12px; height: 36px; font-size: 13px; font-weight: 700; white-space: nowrap; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.live3d .chip i { width: 9px; height: 9px; border-radius: 50%; }
+.live3d .chip span { color: var(--mute); font-weight: 500; }
+.live3d .chip[aria-pressed="true"] { background: #fff; color: #1a0f20; }
+.live3d .chip[aria-pressed="true"] span { color: #5a4a60; }
+.live3d .cart { flex: none; height: 36px; padding: 0 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.live3d .cart b { color: var(--seat); }
+
+.live3d .tag { position: absolute; left: 0; top: 0; transform: translate(-50%, -130%); background: #0d0a10; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 6px 9px; font-size: 12px; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+.live3d .tag b { display: block; font-size: 13px; }
+.live3d .tag span { color: var(--seat); font-weight: 700; }
+.live3d .tag::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; background: #0d0a10; transform: translateX(-50%) rotate(45deg); border-right: 1px solid rgba(255, 255, 255, 0.2); border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+.live3d .tag.on { opacity: 1; }
+/* hover: the view from the seat is rendered by WebGL into this box's rectangle */
+.live3d .tag .tv { display: none; width: 216px; height: 122px; margin: -2px -5px 7px; border-radius: 5px; background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.live3d .tag.pv { background: linear-gradient(transparent 0 126px, #0d0a10 126px); transition: opacity 0.15s; }
+.live3d .tag.pv .tv { display: block; }
+.live3d .tag.below { transform: translate(-50%, 18px); }
+.live3d .tag.below::after { bottom: auto; top: -5px; transform: translateX(-50%) rotate(225deg); }
+
+.live3d .hint { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 70px + var(--lift)); transform: translateX(-50%); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 700; white-space: nowrap; transition: opacity 0.4s; pointer-events: none; opacity: 0; }
+.live3d .ctl { position: absolute; left: 14px; bottom: calc(env(safe-area-inset-bottom) + 18px + var(--lift)); display: none; gap: 8px; }
+.live3d .ctl button { height: 40px; padding: 0 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font-size: 13px; font-weight: 800; }
+.live3d .skip { position: absolute; right: 14px; bottom: calc(env(safe-area-inset-bottom) + 18px + var(--lift)); height: 40px; padding: 0 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #1a0f20; font-size: 13px; font-weight: 800; transition: opacity 0.3s; opacity: 0; pointer-events: none; }
+.live3d .sample { position: absolute; right: 14px; top: calc(env(safe-area-inset-top) + 74px); font-size: 13px; color: rgba(255, 255, 255, 0.6); pointer-events: none; }
+
+.live3d .pill { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 14px + var(--lift)); width: min(440px, calc(100% - 20px)); transform: translate(-50%, calc(150% + var(--lift))); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); background: rgba(12, 8, 16, 0.9); border: 1px solid var(--line); border-radius: 20px; padding: 10px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); }
+.live3d .pill.open { transform: translate(-50%, 0); }
+.live3d .p1 { display: flex; align-items: center; gap: 10px; }
+.live3d .back { flex: none; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); font-size: 18px; font-weight: 800; }
+.live3d .info { flex: 1; }
+.live3d .info b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 800 19px/1.1 var(--disp); letter-spacing: 0.01em; }
+.live3d .info span { font-size: 13px; color: var(--mute); display: flex; align-items: center; gap: 6px; }
+.live3d .info i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.live3d .info em { font-style: normal; }
+.live3d .p2 { display: flex; gap: 8px; margin-top: 10px; }
+.live3d .qty { display: flex; align-items: center; background: rgba(255, 255, 255, 0.08); border-radius: 999px; height: 44px; }
+.live3d .qty button { width: 40px; height: 44px; font-size: 20px; font-weight: 800; }
+.live3d .qty output { width: 22px; text-align: center; font-weight: 800; }
+.live3d .sel { flex: 1; height: 44px; border-radius: 999px; background: var(--seat); color: #1d1203; font-weight: 800; font-size: 15px; white-space: nowrap; }
+.live3d .sel:disabled { background: #3d3444; color: var(--mute); }
+
+.live3d .toast { position: absolute; left: 50%; top: calc(env(safe-area-inset-top) + 110px); transform: translate(-50%, -8px); opacity: 0; background: var(--seat); color: #1d1203; font-weight: 800; border-radius: 999px; padding: 9px 16px; transition: 0.3s; pointer-events: none; white-space: nowrap; font-size: 13px; }
+.live3d .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+.live3d .load { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); transition: opacity 0.4s; z-index: 5; }
+.live3d .load p { font: 800 30px var(--disp); color: #ff7ac0; margin: 0; text-align: center; padding: 0 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .live3d *, .live3d *::before, .live3d *::after { animation: none !important; transition: none !important; }
+}
