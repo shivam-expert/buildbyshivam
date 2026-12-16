@@ -1,0 +1,196 @@
+/* Tendril — ported from the "Tendril — hand-tied flowers" design.
+   Every rule is scoped under .tendril so nothing leaks into other routes.
+   Fonts come from app/tendril/page.js (next/font): DM Serif Display, Instrument Sans,
+   Cormorant Garamond italic (stem names) and Caveat (gift card). */
+
+.tendril {
+  color-scheme: light dark;
+  --cobalt: #2140c9;
+  --paper: light-dark(#f3f5f2, #11141b);
+  --card: light-dark(#fff, #191d27);
+  --ink: light-dark(#141b2e, #eef0f4);
+  --soft: light-dark(#5a6275, #a3abbd);
+  --line: light-dark(#d5d9d2, #2a2f3b);
+  --leaf: #5f8f5a;
+  --stem: #4c7a48;
+  --tn-serif: var(--font-tn-serif), "DM Serif Display", Georgia, serif;
+  --tn-sans: var(--font-tn-sans), "Instrument Sans", system-ui, sans-serif;
+  --tn-corm: var(--font-tn-corm), "Cormorant Garamond", Georgia, serif;
+  --tn-hand: var(--font-tn-hand), Caveat, cursive;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 var(--tn-sans);
+  overflow-x: clip;
+}
+.tendril * { box-sizing: border-box; min-width: 0; }
+.tendril h1, .tendril h2, .tendril h3 { font-family: var(--tn-serif); font-weight: 400; line-height: 1.05; text-wrap: balance; margin: 0; }
+.tendril a { color: inherit; }
+.tendril .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font: 600 15px var(--tn-sans); text-decoration: none; border: 0; cursor: pointer; transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s, box-shadow .2s; }
+.tendril .btn:active { transform: scale(.96) !important; }
+.tendril .btn:focus-visible, .tendril a:focus-visible, .tendril input:focus-visible, .tendril textarea:focus-visible, .tendril summary:focus-visible { outline: 3px solid #f6c343; outline-offset: 3px; }
+.tendril .petal { position: fixed; width: 12px; height: 16px; border-radius: 60% 60% 60% 0; pointer-events: none; z-index: 50; }
+@media (prefers-reduced-motion: reduce) { .tendril *, .tendril *::before, .tendril *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- nav ---------- */
+.tendril #nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 14px max(5vw, 16px); color: #fff; transition: color .3s, background .3s; }
+.tendril #nav.ink { color: var(--ink); background: color-mix(in srgb, var(--paper) 84%, transparent); backdrop-filter: blur(10px); }
+.tendril #nav .mark { font: 28px/1 var(--tn-serif); text-decoration: none; }
+.tendril #nav .links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+.tendril #nav .links a { text-decoration: none; position: relative; }
+.tendril #nav .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .3s; }
+.tendril #nav .links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.tendril .bag { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: currentColor; text-decoration: none; }
+.tendril .bag span { color: var(--cobalt); font-weight: 600; font-size: 15px; }
+.tendril #nav.ink .bag span { color: var(--paper); }
+.tendril .bag b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; background: #f6c343; color: #141b2e !important; font-size: 12px; }
+.tendril .bag.bump b { animation: tn-bump .5s; }
+@keyframes tn-bump { 40% { transform: scale(1.5); } }
+@media (max-width: 700px) { .tendril #nav .links { display: none; } .tendril .bag { margin-left: auto; } }
+
+/* ---------- scroll story ---------- */
+.tendril #story { height: 430vh; position: relative; }
+.tendril .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--cobalt); }
+.tendril .stage svg { position: absolute; right: 0; top: 56px; bottom: 0; width: 62%; height: calc(100% - 56px); }
+.tendril .word { font-family: var(--tn-serif); }
+.tendril .copy { position: absolute; left: max(6vw, 16px); top: 50%; width: min(36%, 440px); transform: translateY(-50%); }
+.tendril .copy p { font-size: 17px; max-width: 38ch; margin: 18px 0 22px; }
+.tendril .copy h1, .tendril .copy h2 { font-size: clamp(38px, 5vw, 64px); }
+.tendril .copy .cue { font-size: 14px; opacity: .85; display: flex; align-items: center; gap: 10px; }
+.tendril .copy .cue i { width: 22px; height: 34px; border: 1.5px solid currentColor; border-radius: 12px; position: relative; }
+.tendril .copy .cue i::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: currentColor; animation: tn-wheel 1.6s infinite; }
+@keyframes tn-wheel { 60% { transform: translateY(10px); opacity: 0; } }
+.tendril #t1 { color: #fff; }
+.tendril #t2, .tendril #t3 { color: var(--ink); opacity: 0; }
+.tendril #t3 .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.tendril .solid { background: var(--cobalt); color: #fff; }
+.tendril .solid:hover { box-shadow: 0 8px 24px -8px var(--cobalt); }
+.tendril .ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.tendril .ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.tendril .lab { font: 500 italic 30px var(--tn-corm); fill: var(--ink); }
+.tendril .sub { font: 600 13px var(--tn-sans); fill: var(--soft); }
+.tendril .prog { position: absolute; left: max(6vw, 16px); bottom: 28px; display: flex; gap: 8px; }
+.tendril .prog span { width: 28px; height: 3px; border-radius: 2px; background: currentColor; opacity: .25; transition: opacity .3s, width .3s; }
+.tendril .prog span.on { opacity: 1; width: 44px; }
+@media (max-width: 760px) {
+  .tendril .stage svg { width: 100%; top: auto; height: 60%; }
+  .tendril .copy { top: 84px; transform: none; width: auto; right: 16px; }
+  .tendril .copy h1, .tendril .copy h2 { font-size: clamp(32px, 9vw, 44px); }
+  .tendril .copy p { font-size: 16px; margin: 12px 0 14px; }
+  .tendril .prog { display: none; }
+}
+
+/* ---------- marquee ---------- */
+.tendril .marq { background: var(--ink); color: var(--paper); overflow: hidden; padding: 18px 0; white-space: nowrap; }
+.tendril .marq .track { display: inline-flex; gap: 48px; padding-right: 48px; animation: tn-slide 38s linear infinite; font: 500 italic 30px var(--tn-corm); }
+.tendril .marq:hover .track { animation-play-state: paused; }
+.tendril .marq span { display: inline-flex; align-items: center; gap: 14px; }
+.tendril .marq i { width: 12px; height: 12px; border-radius: 50%; }
+@keyframes tn-slide { to { transform: translateX(-50%); } }
+
+/* ---------- builder ---------- */
+.tendril .band { padding: clamp(56px, 7vw, 104px) max(5vw, 16px); }
+.tendril .wrap { max-width: 1240px; margin: 0 auto; }
+.tendril .band h2 { font-size: clamp(34px, 4.4vw, 52px); max-width: 18ch; }
+.tendril .lede { color: var(--soft); max-width: 56ch; font-size: 17px; margin: 16px 0 40px; }
+.tendril .builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.tendril .preview { position: sticky; top: 90px; background: var(--card); border-radius: 28px; padding: 20px; overflow: hidden; }
+.tendril .preview svg { width: 100%; height: auto; display: block; aspect-ratio: 1; }
+.tendril .preview svg .pop { animation: tn-pop .5s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes tn-pop { from { transform: scale(.6); opacity: 0; } }
+.tendril .gift { position: absolute; right: 22px; bottom: 22px; width: min(52%, 240px); background: #fffdf7; color: #2a2a36; padding: 16px 18px; border-radius: 6px; box-shadow: 0 14px 30px -12px rgba(0,0,0,.35); transform: rotate(-4deg); font: 500 21px/1.2 var(--tn-hand); transition: transform .3s; }
+.tendril .gift:hover { transform: rotate(0) translateY(-4px); }
+.tendril .gift small { display: block; font: 600 11px var(--tn-sans); color: #8a8a96; margin-bottom: 6px; }
+.tendril .field { margin-bottom: 28px; }
+.tendril .field > label, .tendril .field > .lbl { display: block; font-weight: 600; margin-bottom: 10px; }
+.tendril .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tendril .chip { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: transparent; color: var(--ink); border: 1px solid var(--line); cursor: pointer; font: 500 15px var(--tn-sans); transition: border-color .2s, background .2s, transform .2s; }
+.tendril .chip:hover { transform: translateY(-2px); border-color: var(--ink); }
+.tendril .chip[aria-checked=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tendril .chip .sw { display: flex; }
+.tendril .chip .sw i { width: 14px; height: 14px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 2px var(--paper); }
+.tendril .chip small { opacity: .7; white-space: nowrap; }
+.tendril .tog { display: flex; align-items: center; gap: 14px; min-height: 44px; cursor: pointer; }
+.tendril .tog input { appearance: none; width: 48px; height: 28px; border-radius: 14px; background: var(--line); position: relative; cursor: pointer; transition: background .25s; margin: 0; flex: none; }
+.tendril .tog input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
+.tendril .tog input:checked { background: var(--cobalt); }
+.tendril .tog input:checked::after { transform: translateX(20px); }
+.tendril textarea { width: 100%; min-height: 96px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 16px var(--tn-sans); padding: 12px 14px; resize: vertical; }
+.tendril .count { font-size: 13px; color: var(--soft); text-align: right; margin-top: 4px; }
+.tendril .count.warn { color: #d8452f; }
+.tendril .total { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; }
+.tendril .total .sum { font: 44px/1 var(--tn-serif); white-space: nowrap; }
+.tendril .total .sum small { font: 14px var(--tn-sans); color: var(--soft); display: block; margin-top: 6px; }
+.tendril .note { font-size: 13px; color: var(--soft); margin-top: 14px; }
+@media (max-width: 860px) { .tendril .builder { grid-template-columns: minmax(0, 1fr); } .tendril .preview { position: relative; top: 0; } }
+
+/* ---------- journey ---------- */
+.tendril #journey { background: var(--cobalt); color: #fff; }
+.tendril #journey .lede { color: #c9d2ff; }
+.tendril .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; list-style: none; margin: 0; padding: 0; }
+.tendril .steps li { border-top: 1px solid rgba(255,255,255,.35); padding-top: 18px; position: relative; opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.tendril .steps li::before { content: ""; position: absolute; top: -1px; left: 0; height: 2px; width: 0; background: #f6c343; transition: width 1s .3s; }
+.tendril .steps.in li { opacity: 1; transform: none; }
+.tendril .steps.in li::before { width: 100%; }
+.tendril .steps time { display: block; font: 44px/1 var(--tn-serif); white-space: nowrap; margin-bottom: 10px; }
+.tendril .steps b { display: block; font-size: 17px; margin-bottom: 4px; }
+.tendril .steps span { color: #c9d2ff; }
+@media (max-width: 860px) { .tendril .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .tendril .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- care ---------- */
+.tendril .care { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.tendril .days { display: flex; gap: 6px; margin-bottom: 22px; flex-wrap: wrap; }
+.tendril .days button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 600 15px var(--tn-sans); cursor: pointer; transition: transform .2s, background .2s; }
+.tendril .days button:hover { transform: scale(1.08); }
+.tendril .days button[aria-pressed=true] { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+.tendril .tip { min-height: 150px; }
+.tendril .tip h3 { font-size: 34px; margin-bottom: 10px; }
+.tendril .tip p { color: var(--soft); max-width: 44ch; margin: 0; }
+.tendril .tip.swap { animation: tn-fadeUp .45s; }
+@keyframes tn-fadeUp { from { opacity: 0; transform: translateY(12px); } }
+.tendril .meter { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; margin-top: 24px; max-width: 420px; }
+.tendril .meter i { display: block; height: 100%; background: linear-gradient(90deg, #8fae9a, #f6c343, #f08a6b); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.tendril .meterL { font-size: 13px; color: var(--soft); margin-top: 8px; }
+.tendril .glass { position: relative; aspect-ratio: 1; max-width: 440px; margin-inline: auto; width: 100%; }
+.tendril .glass svg { width: 100%; height: 100%; }
+@media (max-width: 860px) { .tendril .care { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- FAQ ---------- */
+.tendril #faq .wrap { max-width: 880px; }
+.tendril details { border-bottom: 1px solid var(--line); }
+.tendril details:first-of-type { border-top: 1px solid var(--line); }
+.tendril summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; cursor: pointer; font: 24px/1.2 var(--tn-serif); }
+.tendril summary::-webkit-details-marker { display: none; }
+.tendril summary i { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); position: relative; transition: transform .35s, background .2s; }
+.tendril summary i::before, .tendril summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; margin: -.75px 0 0 -6px; background: currentColor; }
+.tendril summary i::after { transform: rotate(90deg); }
+.tendril details[open] summary i { transform: rotate(45deg); background: var(--ink); color: var(--paper); }
+.tendril summary:hover i { border-color: var(--ink); }
+.tendril details .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; }
+.tendril details[open] .ans { grid-template-rows: 1fr; }
+.tendril details .ans > div { overflow: hidden; }
+.tendril details p { margin: 0 0 22px; color: var(--soft); max-width: 62ch; }
+
+/* ---------- newsletter ---------- */
+.tendril #news { background: var(--ink); color: var(--paper); }
+.tendril #news .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+.tendril #news p { color: color-mix(in srgb, var(--paper) 70%, transparent); margin: 14px 0 0; max-width: 44ch; }
+.tendril .sub-f { display: flex; gap: 8px; flex-wrap: wrap; }
+.tendril .sub-f input { flex: 1 1 220px; min-height: 52px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent); background: transparent; color: var(--paper); font: 16px var(--tn-sans); padding: 0 20px; }
+.tendril .sub-f input::placeholder { color: color-mix(in srgb, var(--paper) 55%, transparent); }
+.tendril .sub-f.err input { border-color: #ff8a73; animation: tn-shake .4s; }
+@keyframes tn-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.tendril .sub-f .btn { min-height: 52px; background: #f6c343; color: #141b2e; }
+.tendril #newsMsg { min-height: 1.5em; margin-top: 10px; font-size: 15px; }
+@media (max-width: 760px) { .tendril #news .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- footer + toast ---------- */
+.tendril footer { padding: 48px max(5vw, 16px) 40px; }
+.tendril footer .wrap { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: end; justify-content: space-between; }
+.tendril footer .mark { font: clamp(64px, 14vw, 180px)/.85 var(--tn-serif); letter-spacing: -.02em; }
+.tendril footer .mark span { display: inline-block; transition: transform .35s cubic-bezier(.3,1.6,.5,1), color .3s; }
+.tendril footer .mark span:hover { transform: translateY(-14px) rotate(-6deg); color: var(--cobalt); }
+.tendril footer p { margin: 0; color: var(--soft); font-size: 15px; }
+/* sits above the site-wide Menu button at the bottom centre */
+.tendril .toast { position: fixed; left: 50%; bottom: 88px; transform: translate(-50%, calc(100% + 120px)); visibility: hidden; background: var(--ink); color: var(--paper); padding: 14px 20px; border-radius: 14px; z-index: 30; transition: transform .45s cubic-bezier(.2,1.3,.4,1); max-width: calc(100vw - 32px); font-size: 15px; }
+.tendril .toast.show { transform: translate(-50%, 0); visibility: visible; }

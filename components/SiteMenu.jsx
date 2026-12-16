@@ -19,6 +19,7 @@ const PAGES = [
   { href: "/halves", label: "Halves", note: "3D can scroll film for a sparkling drink" },
   { href: "/portfolio-ring", label: "Portfolio Ring", note: "Scroll into a 3D ring of work" },
   { href: "/live", label: "Live 3D", note: "Fly into your seat in a 3D concert arena" },
+  { href: "/tendril", label: "Tendril", note: "Bouquet unties into stems, then gathers in a vase" },
 ];
 
 export default function SiteMenu() {
